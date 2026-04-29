@@ -20,7 +20,9 @@ public class EvaluadorNotasParameterizedTest {
         "7, Notable",
         "8, Notable",
         "9, Sobresaliente",
-        "10, Sobresaliente"
+        "10, Sobresaliente",
+        "2, Suspenso",
+        "3, Suspenso"
     })
     void clasificarNota_devuelveCalificacionEsperada(int nota, String esperado) {
         EvaluadorNotas evaluador = new EvaluadorNotas();
@@ -29,7 +31,7 @@ public class EvaluadorNotasParameterizedTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {-1, 11})
+    @ValueSource(ints = {-1, 11,-23,21})
     void clasificarNota_fueraDeRango_lanzaExcepcion(int nota) {
         EvaluadorNotas evaluador = new EvaluadorNotas();
         assertThrows(IllegalArgumentException.class, () -> evaluador.clasificarNota(nota));
